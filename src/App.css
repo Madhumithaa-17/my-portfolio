@@ -1,0 +1,438 @@
+/* =========================================
+   1. VARIABLES & GLOBAL RESET
+   ========================================= */
+:root {
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --secondary-color: #64748b;
+  --dark-color: #1e293b;
+  --light-bg: #f8fafc;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--dark-color);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* =========================================
+   2. NAVBAR
+   ========================================= */
+.navbar-custom {
+  background: white !important;
+  box-shadow: var(--shadow-sm);
+  padding: 0.5rem 0;
+  min-height: 60px !important;
+  transition: all 0.3s ease;
+}
+
+.brand-logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--dark-color) !important;
+  letter-spacing: -0.5px;
+}
+
+.nav-link {
+  color: var(--secondary-color) !important;
+  font-weight: 500;
+  margin: 0 0.8rem;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0 !important;
+  cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-color) !important;
+}
+
+.navbar-toggler {
+  border: none;
+  padding: 0.5rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Desktop Underline */
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 3px;
+  background: var(--primary-color);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.hero-section .row {
+  align-items: center;
+  width: 100%;
+}
+
+.greeting {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  margin-bottom: 0.5rem;
+}
+
+.display-name {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--dark-color);
+  line-height: 1.2;
+}
+
+.title {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.btn-custom {
+  background: var(--primary-color);
+  border: none;
+  padding: 12px 30px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+.btn-outline-custom {
+  padding: 12px 30px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 2px solid var(--secondary-color);
+  color: var(--secondary-color);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+  background: var(--secondary-color);
+  color: white;
+  border-color: var(--secondary-color);
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--light-bg);
+  color: var(--dark-color);
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.profile-image {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 8px solid white;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   4. SECTION TITLES & COMMON
+   ========================================= */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--dark-color);
+}
+
+.title-underline {
+  width: 50px;
+  height: 4px;
+  background: var(--primary-color);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+}
+
+/* =========================================
+   5. ABOUT SECTION
+   ========================================= */
+.about-section { background: white; }
+
+.about-text {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+.about-illustration-img {
+  max-width: 100%;
+  height: auto;
+ background: none;
+}
+
+/* =========================================
+   6. SKILLS SECTION
+   ========================================= */
+.skills-section { background: var(--light-bg); }
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.skill-icon-wrapper {
+  flex: 0 0 auto;
+  margin-right: 16px;
+}
+
+.skill-icon-box {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.skill-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-name {
+  font-weight: 600;
+  color: var(--dark-color);
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.skill-bar-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.custom-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border-color);
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.custom-progress .progress-bar {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+.skill-percentage {
+  font-weight: 600;
+  color: var(--dark-color);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* =========================================
+   7. PROJECTS SECTION
+   ========================================= */
+.projects-section { background: white; }
+
+.project-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-image { height: 200px; object-fit: cover; }
+
+.project-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--dark-color);
+}
+
+.project-description {
+  color: var(--secondary-color);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.project-buttons .btn {
+  padding: 8px 20px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+/* =========================================
+   8. CONTACT SECTION
+   ========================================= */
+.contact-section { background: var(--light-bg); }
+
+.contact-info .info-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-info .info-item i {
+  font-size: 1.5rem;
+  margin-right: 15px;
+  color: var(--primary-color);
+}
+
+.contact-info .info-item span {
+  color: var(--secondary-color);
+  font-size: 1rem;
+}
+
+.contact-form .form-control {
+  padding: 12px 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* =========================================
+   9. FOOTER
+   ========================================= */
+.footer-section {
+  background: white;
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem 0;
+}
+
+.footer-section p {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   10. FADE ANIMATION
+   ========================================= */
+.fade-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 991px) {
+  .navbar-custom {
+    padding: 0.5rem 1rem;
+    min-height: 55px !important;
+  }
+
+  .brand-logo { font-size: 1.5rem; }
+
+  .nav-link {
+    margin: 0.5rem 0;
+    padding: 0.8rem 1rem !important;
+    text-align: center;
+  }
+
+  /* Mobile Underline: Vertical bar on left */
+  .nav-link.active::after {
+    left: 1rem !important;
+    transform: translateY(-50%) !important;
+    width: 4px !important;
+    height: 20px !important;
+    top: 50%;
+    bottom: auto;
+  }
+
+  .display-name { font-size: 2.5rem; }
+  .title { font-size: 1.5rem; }
+  .profile-image { width: 280px; height: 280px; }
+  
+  .hero-section { padding: 90px 0 60px; }
+}
+
+@media (max-width: 768px) {
+  .display-name { font-size: 2rem; }
+  .section-title { font-size: 2rem; }
+  
+  .profile-image { width: 250px; height: 250px; }
+  
+  .skill-icon-box { width: 38px; height: 38px; font-size: 1.2rem; }
+}
