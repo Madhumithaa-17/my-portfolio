@@ -20,7 +20,7 @@ const Hero = ({ setActiveSection }) => {
           >
             <div className="profile-image-container">
               <img
-                src="/profile.jpeg"
+                src="./profile.jpeg"
                 alt="Madhumitha"
                 className="profile-image"
               />

@@ -11,7 +11,7 @@ const About = () => {
             <Col lg={6} className="text-center mb-4 mb-lg-0">
           
               <img 
-                src="/about.png" 
+                src="./about.png" 
                 alt="About Illustration" 
                 className="about-illustration-img" 
               />
